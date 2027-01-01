@@ -11,6 +11,10 @@ def main():
         tmp=pathlib.Path(d)
         for sub in ["tmp","cargo-home","probe","home","cache"]: (tmp/sub).mkdir()
         base={k:v for k,v in os.environ.items() if not k.startswith(("IOCRS_", "IOCMCP_", "STM32CUBEMX_", "CUBEIDE_", "STM32CUBE_"))}
+        # Keep the caller's installed Rust toolchain available while isolating Cargo
+        # caches and the application's HOME. rustup otherwise looks in the new
+        # temporary home and cannot find the already selected default toolchain.
+        base.setdefault("RUSTUP_HOME", str(pathlib.Path.home() / ".rustup"))
         env=dict(base,HOME=str(tmp/"home"),USERPROFILE=str(tmp/"home"),XDG_CACHE_HOME=str(tmp/"cache"),
                  LOCALAPPDATA=str(tmp/"cache"),CARGO_INCREMENTAL="0",CARGO_HOME=str(tmp/"cargo-home"),CARGO_TARGET_DIR=str(tmp/"target"),
                  CARGO_NET_OFFLINE="true",TMPDIR=str(tmp/"tmp"),TEMP=str(tmp/"tmp"),
