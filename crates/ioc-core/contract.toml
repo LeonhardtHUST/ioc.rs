@@ -1,0 +1,559 @@
+# 兼容性字段与分类基于先前的行为契约；面向用户的摘要为本版重新编写。
+# ioc-core 契约单一来源（D5 / T-R3-01）
+#
+#
+# about 取值：config / call / internal。
+#   状态码用 internal（ok=true 时 judgement 不看 about）；
+#   业务码严格按 CODE_ABOUT；never_emitted 码按 CODE_ABOUT 也登记（便于万一出现时正确处置）。
+# kind 取值：status / business / never_emitted。
+
+[meta]
+schema = "iocrs-contract-v2"
+status_count = 4
+business_count = 31
+never_emitted_count = 2
+rule_count = 20
+core_rule_count = 13
+
+# ---------------------------------------------------------------- 4 状态码
+
+[[code]]
+id = "OK"
+kind = "status"
+about = "internal"
+retryable = false
+needs_human = false
+never_emitted = false
+desc = "调用已完成；配置判断见 judgement"
+
+[[code]]
+id = "OK_NOOP"
+kind = "status"
+about = "internal"
+retryable = false
+needs_human = false
+never_emitted = false
+desc = "当前状态无需修改"
+
+[[code]]
+id = "OK_ACCEPTED"
+kind = "status"
+about = "internal"
+retryable = false
+needs_human = false
+never_emitted = false
+desc = "已接收请求，尚未返回最终结果"
+
+[[code]]
+id = "OK_IN_PROGRESS"
+kind = "status"
+about = "internal"
+retryable = false
+needs_human = false
+never_emitted = false
+desc = "请求仍在处理"
+
+# ---------------------------------------------------------------- 28 业务码
+
+[[code]]
+id = "E_SEM_CROSS_REF_DANGLING"
+kind = "business"
+about = "config"
+retryable = false
+needs_human = true
+never_emitted = false
+desc = "找不到该引用所指向的已启用外设"
+
+[[code]]
+id = "E_SEM_INCOMPLETE_CHANNEL_SET"
+kind = "business"
+about = "config"
+retryable = false
+needs_human = true
+never_emitted = false
+desc = "通道清单不完整"
+
+[[code]]
+id = "E_SEM_CLOCK_UNRESOLVED"
+kind = "business"
+about = "config"
+retryable = true
+needs_human = false
+never_emitted = false
+desc = "无法根据当前设置确定时钟"
+
+[[code]]
+id = "E_CONF_INDEX_UNTRUSTED"
+kind = "business"
+about = "config"
+retryable = false
+needs_human = true
+never_emitted = false
+desc = "索引长度或条目不一致"
+
+[[code]]
+id = "E_CONF_NOT_CONVERGED"
+kind = "business"
+about = "config"
+retryable = false
+needs_human = true
+never_emitted = false
+desc = "落盘前后配置未达到预期的一致状态"
+
+[[code]]
+id = "E_CONF_ROLLBACK_DIVERGED"
+kind = "business"
+about = "call"
+retryable = false
+needs_human = true
+never_emitted = false
+desc = "当前文件不能确认是本次事务写出的版本"
+
+[[code]]
+id = "E_CONF_PLAN_STALE"
+kind = "business"
+about = "call"
+retryable = true
+needs_human = false
+never_emitted = false
+desc = "该计划不再适用于当前文件"
+
+[[code]]
+id = "E_CONF_REQUIRED"
+kind = "business"
+about = "call"
+retryable = false
+needs_human = true
+never_emitted = false
+desc = "未提供操作所需的确认或输入"
+
+[[code]]
+id = "E_CONF_OUTPUT_EXISTS"
+kind = "business"
+about = "call"
+retryable = false
+needs_human = true
+never_emitted = false
+desc = "输出位置已存在且未获覆盖确认"
+
+[[code]]
+id = "E_CFG_CORRUPT"
+kind = "business"
+about = "config"
+retryable = false
+needs_human = true
+never_emitted = false
+desc = "无法按配置格式读取内容"
+
+[[code]]
+id = "E_CFG_KO_UNEXPLAINED"
+kind = "business"
+about = "config"
+retryable = false
+needs_human = true
+never_emitted = false
+desc = "配置被拒绝，原因尚未分类"
+
+[[code]]
+id = "E_ARG_DEAD_KEY"
+kind = "business"
+about = "config"
+retryable = true
+needs_human = false
+never_emitted = false
+desc = "属性未登记在相应的参数列表中"
+
+[[code]]
+id = "E_ARG_BAD_VALUE"
+kind = "business"
+about = "call"
+retryable = true
+needs_human = false
+never_emitted = false
+desc = "该字段不接受此值"
+
+[[code]]
+id = "E_ARG_AMBIGUOUS_VALUE"
+kind = "business"
+about = "config"
+retryable = false
+needs_human = true
+never_emitted = false
+desc = "无法唯一确定可接受的候选值"
+
+[[code]]
+id = "E_ARG_UNKNOWN_PARAM"
+kind = "business"
+about = "call"
+retryable = true
+needs_human = false
+never_emitted = false
+desc = "当前外设没有请求的参数"
+
+[[code]]
+id = "E_ARG_UNKNOWN_MODE"
+kind = "business"
+about = "call"
+retryable = true
+needs_human = false
+never_emitted = false
+desc = "找不到请求的外设模式"
+
+[[code]]
+id = "E_ARG_UNKNOWN_IP"
+kind = "business"
+about = "call"
+retryable = true
+needs_human = false
+never_emitted = false
+desc = "找不到请求的外设实例"
+
+[[code]]
+id = "E_ARG_PIN_CONFLICT"
+kind = "business"
+about = "call"
+retryable = true
+needs_human = false
+never_emitted = false
+desc = "该引脚有互斥的配置"
+
+[[code]]
+id = "E_PATH_NOT_FOUND"
+kind = "business"
+about = "call"
+retryable = true
+needs_human = false
+never_emitted = false
+desc = "找不到目标路径"
+
+[[code]]
+id = "E_PATH_FORBIDDEN"
+kind = "business"
+about = "call"
+retryable = false
+needs_human = true
+never_emitted = false
+desc = "不允许访问该位置"
+
+[[code]]
+id = "E_DB_VERSION_DRIFT"
+kind = "business"
+about = "call"
+retryable = false
+needs_human = true
+never_emitted = false
+desc = "本地器件数据与声明版本不同"
+
+[[code]]
+id = "E_IO_SIDEEFFECT_BUSY"
+kind = "business"
+about = "call"
+retryable = true
+needs_human = false
+never_emitted = false
+desc = "目标正由其他操作占用"
+
+[[code]]
+id = "E_IO_TIMEOUT_CLI"
+kind = "business"
+about = "call"
+retryable = true
+needs_human = false
+never_emitted = false
+desc = "外部命令未在规定时间内完成"
+
+[[code]]
+id = "E_IO_WRITE_LATENT"
+kind = "business"
+about = "call"
+retryable = true
+needs_human = false
+never_emitted = false
+desc = "未能及时确认写入结果"
+
+[[code]]
+id = "E_ENV_MISSING"
+kind = "business"
+about = "call"
+retryable = false
+needs_human = true
+never_emitted = false
+desc = "没有满足本次操作的本地环境"
+
+[[code]]
+id = "E_ENV_NO_OUTPUT"
+kind = "business"
+about = "call"
+retryable = true
+needs_human = false
+never_emitted = false
+desc = "运行结束但未发现所需输出"
+
+[[code]]
+id = "E_ENV_BUILD_FAILED"
+kind = "business"
+about = "call"
+retryable = false
+needs_human = true
+never_emitted = false
+desc = "构建步骤没有成功"
+
+[[code]]
+id = "E_ENV_VERSION_UNSUPPORTED"
+kind = "business"
+about = "call"
+retryable = false
+needs_human = true
+never_emitted = false
+desc = "本机版本不在配置清单的适用范围"
+
+
+[[code]]
+id = "E_ARG_MISSING_ARGUMENT"
+kind = "business"
+about = "call"
+retryable = true
+needs_human = false
+never_emitted = false
+desc = "调用缺少必要参数"
+
+[[code]]
+id = "E_ARG_BAD_TYPE"
+kind = "business"
+about = "call"
+retryable = true
+needs_human = false
+never_emitted = false
+desc = "参数类型与声明不符"
+
+[[code]]
+id = "E_ENV_BACKEND_UNAVAILABLE"
+kind = "business"
+about = "call"
+retryable = false
+needs_human = true
+never_emitted = false
+desc = "本版本未提供该操作所需的后端"
+
+# ---------------------------------------------------------------- 2 never_emitted（禁发）
+
+[[code]]
+id = "E_ARG_TOKEN_ORDER"
+kind = "never_emitted"
+about = "call"
+retryable = false
+needs_human = false
+never_emitted = true
+desc = "保留状态：参数次序"
+
+[[code]]
+id = "E_SEM_CLOCK_HANG_RISK"
+kind = "never_emitted"
+about = "config"
+retryable = false
+needs_human = true
+never_emitted = true
+desc = "保留状态：时钟停滞风险"
+
+# ---------------------------------------------------------------- 20 条规则（11 error / 7 warn / 2 info）
+# core = true 的 13 条为架构 §5.3 核心跨外设规则；7 条补充规则见 ARCH §10.4。
+
+[[rule]]
+id = "dangling_trigger"
+name = "引用的触发源不存在"
+level = "error"
+code = "E_SEM_CROSS_REF_DANGLING"
+retryable = false
+needs_human = true
+core = true
+desc = "检查触发源是否对应已启用实例。"
+
+[[rule]]
+id = "silent_trigger"
+name = "主触发没有输出事件"
+level = "error"
+code = "E_SEM_CROSS_REF_DANGLING"
+retryable = false
+needs_human = true
+core = true
+desc = "检查主触发输出能否产生选定事件。"
+
+[[rule]]
+id = "silent_trigger2"
+name = "第二触发没有输出事件"
+level = "error"
+code = "E_SEM_CROSS_REF_DANGLING"
+retryable = false
+needs_human = true
+core = true
+desc = "检查第二触发输出能否产生选定事件。"
+
+[[rule]]
+id = "trigger_cc_channel_not_configured"
+name = "比较通道未配置"
+level = "error"
+code = "E_SEM_CROSS_REF_DANGLING"
+retryable = false
+needs_human = true
+core = true
+desc = "触发选择依赖一个尚未配置的捕获比较通道。"
+
+[[rule]]
+id = "dangling_exti_trigger"
+name = "外部中断触发未配置"
+level = "error"
+code = "E_SEM_CROSS_REF_DANGLING"
+retryable = false
+needs_human = true
+core = true
+desc = "核对选用的外部中断线。"
+
+[[rule]]
+id = "trigger_periph_not_initialized"
+name = "触发外设未初始化"
+level = "error"
+code = "E_SEM_CROSS_REF_DANGLING"
+retryable = false
+needs_human = true
+core = true
+desc = "核对产生事件的外设是否启用。"
+
+[[rule]]
+id = "unrecognized_trigger"
+name = "无法识别触发选择"
+level = "info"
+code = ""
+retryable = false
+needs_human = false
+core = true
+desc = "此模型无法解释给定的触发类型。"
+
+[[rule]]
+id = "ip_index_inconsistent"
+name = "外设序号缺项"
+level = "error"
+code = "E_CONF_INDEX_UNTRUSTED"
+retryable = false
+needs_human = true
+core = true
+desc = "检查外设计数和各项序号。"
+
+[[rule]]
+id = "pin_index_inconsistent"
+name = "引脚序号缺项"
+level = "warn"
+code = ""
+retryable = false
+needs_human = false
+core = true
+desc = "检查引脚计数和各项序号。"
+
+[[rule]]
+id = "pin_missing_signal"
+name = "缺少引脚信号"
+level = "warn"
+code = ""
+retryable = false
+needs_human = false
+core = true
+desc = "已登记的引脚未给出信号。"
+
+[[rule]]
+id = "pin_not_indexed"
+name = "引脚未列入索引"
+level = "warn"
+code = ""
+retryable = false
+needs_human = false
+core = true
+desc = "引脚有设置，但索引中没有对应条目。"
+
+[[rule]]
+id = "pin_dead_param"
+name = "引脚参数未登记"
+level = "error"
+code = "E_ARG_DEAD_KEY"
+retryable = true
+needs_human = false
+core = true
+desc = "参数未在该引脚的参数清单中列出。"
+
+[[rule]]
+id = "adc_channel_count_mismatch"
+name = "转换数与通道数不符"
+level = "error"
+code = "E_SEM_INCOMPLETE_CHANNEL_SET"
+retryable = false
+needs_human = true
+core = true
+desc = "核对 ADC 转换计数和通道条目。"
+
+[[rule]]
+id = "pin_signal_ip_dangling"
+name = "引脚引用未启用外设"
+level = "warn"
+code = ""
+retryable = false
+needs_human = false
+core = false
+desc = "信号指定的外设未列入当前配置。"
+
+[[rule]]
+id = "dma_direction_semantics"
+name = "检查 DMA 方向"
+level = "warn"
+code = ""
+retryable = false
+needs_human = false
+core = false
+desc = "核对 DMA 方向是否符合数据采集用途。"
+
+[[rule]]
+id = "dead_key"
+name = "属性未列入清单"
+level = "error"
+code = "E_ARG_DEAD_KEY"
+retryable = true
+needs_human = false
+core = false
+desc = "属性值存在，但参数清单中没有对应键。"
+
+[[rule]]
+id = "missing_index"
+name = "缺少参数清单"
+level = "error"
+code = "E_CONF_INDEX_UNTRUSTED"
+retryable = false
+needs_human = true
+core = false
+desc = "未找到记录参数名的索引属性。"
+
+[[rule]]
+id = "bad_value"
+name = "参数值不在候选集中"
+level = "warn"
+code = ""
+retryable = false
+needs_human = false
+core = false
+desc = "本地数据没有列出选定的枚举值。"
+
+[[rule]]
+id = "param_not_in_db"
+name = "本地数据未登记该参数"
+level = "info"
+code = ""
+retryable = false
+needs_human = false
+core = false
+desc = "当前外设的数据定义中没有此参数名。"
+
+[[rule]]
+id = "ip_not_in_mcu"
+name = "器件不含此实例"
+level = "warn"
+code = ""
+retryable = false
+needs_human = false
+core = false
+desc = "在当前器件的数据中未找到配置所用的外设。"

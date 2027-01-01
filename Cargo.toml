@@ -1,0 +1,46 @@
+[package]
+name = "ioc-text"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97.1"
+license-file = "LICENSE.md"
+description = "Offline UTF-8 .ioc property document inspection and copy-only editing"
+publish = false
+
+[lib]
+name = "ioc_text"
+
+[[bin]]
+name = "ioc-text"
+path = "src/main.rs"
+
+[workspace]
+resolver = "2"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97.1"
+license-file = "LICENSE.md"
+
+[workspace.dependencies]
+ioc-core = { path = "crates/ioc-core" }
+ioc-db = { path = "crates/ioc-db" }
+ioc-check = { path = "crates/ioc-check" }
+ioc-env = { path = "crates/ioc-env" }
+ioc-txn = { path = "crates/ioc-txn" }
+ioc-service = { path = "crates/ioc-service" }
+ioc-mcp = { path = "crates/ioc-mcp" }
+ioc-cli = { path = "crates/ioc-cli" }
+
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = { version = "=1.0.157", features = ["preserve_order"] }
+indexmap = { version = "=2.15.0", features = ["serde"] }
+thiserror = "=2.0.27"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+

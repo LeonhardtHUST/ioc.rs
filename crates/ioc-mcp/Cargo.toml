@@ -1,0 +1,15 @@
+[package]
+license-file.workspace = true
+name = "ioc-mcp"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Hand-written stdio JSON-RPC transport (Content-Length framing)"
+
+[dependencies]
+ioc-service = { workspace = true }
+ioc-core = { workspace = true }
+ioc-env = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }

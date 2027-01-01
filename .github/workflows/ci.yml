@@ -1,0 +1,48 @@
+name: Source verification
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: source-verification-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  properties-and-workspace:
+    # Initial private staging should not consume private hosted CI minutes.
+    if: github.event.repository.private == false
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install pinned Rust
+        run: rustup toolchain install 1.97.1 --profile minimal
+      - name: Select pinned Rust
+        run: rustup default 1.97.1
+      - name: Verify vendored source
+        run: python checks/verify_local.py
+
+  optional-template:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install pinned Rust
+        run: rustup toolchain install 1.97.1 --profile minimal
+      - name: Select pinned Rust
+        run: rustup default 1.97.1
+      - name: Verify independent preview
+        run: python3 checks/verify_template_preview.py --fetch

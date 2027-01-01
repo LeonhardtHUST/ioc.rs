@@ -1,0 +1,18 @@
+[package]
+license-file.workspace = true
+name = "ioc-service"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Transport-independent services with unavailable generation compatibility entries"
+
+# 硬规则②：ioc-service 不依赖 ioc-mcp / ioc-cli。
+[dependencies]
+ioc-core = { workspace = true }
+ioc-db = { workspace = true }
+ioc-check = { workspace = true }
+ioc-env = { workspace = true }
+ioc-txn = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }

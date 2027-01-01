@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "packages": [
+    {
+      "name": "equivalent",
+      "version": "1.0.2",
+      "declared": "Apache-2.0 OR MIT",
+      "selected": "MIT",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "manifestSha256": "bdb9e143644e8187b95dc6ca316a64968d8e2ef541b75236537dd2f5de1f1d20",
+      "packageSha256": "877a4ace8713b0bcf2a4e7eec82529c029f1d0619886d18145fea96c3ffe5c0f"
+    },
+    {
+      "name": "foldhash",
+      "version": "0.2.0",
+      "declared": "Zlib",
+      "selected": "Zlib",
+      "licenseFiles": [
+        "LICENSE"
+      ],
+      "manifestSha256": "24de33c6e8f0a0bf96919c0008fc9571f75c0c203d41118fd226cf15ea12a0a1",
+      "packageSha256": "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
+    },
+    {
+      "name": "hashbrown",
+      "version": "0.17.1",
+      "declared": "MIT OR Apache-2.0",
+      "selected": "MIT",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "manifestSha256": "a3ab01264808eca44c9099e4789c69f5b8c0c46bcad349f8016f765637491b55",
+      "packageSha256": "ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a"
+    },
+    {
+      "name": "indexmap",
+      "version": "2.15.0",
+      "declared": "Apache-2.0 OR MIT",
+      "selected": "MIT",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "manifestSha256": "a58a419f43bff855f8b30fff607c761a7d447dea7b2ac56ac9479f51645c98d1",
+      "packageSha256": "79f7d9f3c5adb32b20c91a75e49ba642d67cf8a0c3df7432e685f2bfefa14b78"
+    },
+    {
+      "name": "itoa",
+      "version": "1.0.18",
+      "declared": "MIT OR Apache-2.0",
+      "selected": "MIT",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "manifestSha256": "91026b615517f376b506b969da616ce1ac97ff760501690a528ca369e16c5ccc",
+      "packageSha256": "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
+    },
+    {
+      "name": "memchr",
+      "version": "2.8.3",
+      "declared": "Unlicense OR MIT",
+      "selected": "MIT",
+      "licenseFiles": [
+        "COPYING",
+        "LICENSE-MIT",
+        "UNLICENSE"
+      ],
+      "manifestSha256": "7a772ae111fd9370fe127ad0d65c00ccbc5030fe37c84abc879a7b442e5ac6a0",
+      "packageSha256": "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
+    },
+    {
+      "name": "proc-macro2",
+      "version": "1.0.107",
+      "declared": "MIT OR Apache-2.0",
+      "selected": "MIT",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "manifestSha256": "f446cfd05e78b027598827cd6a564b7856a55fc5612e992c3dab2c28ba589ba1",
+      "packageSha256": "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9"
+    },
+    {
+      "name": "quote",
+      "version": "1.0.47",
+      "declared": "MIT OR Apache-2.0",
+      "selected": "MIT",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "manifestSha256": "77c75949648f39a753e67b9fa616fa255429b9475e52eb8b87ebf70307133d70",
+      "packageSha256": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001"
+    },
+    {
+      "name": "roxmltree",
+      "version": "0.21.3",
+      "declared": "MIT OR Apache-2.0",
+      "selected": "MIT",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "manifestSha256": "08b8ffd3aced4011a8dd9310b3ee3b66eb271b68425bcac7688bf775f0da1aa2",
+      "packageSha256": "4a9cd7b33b8883867a277a43930e18c9ba8a6e0c4950fddc95e4bab50609787a"
+    },
+    {
+      "name": "serde",
+      "version": "1.0.230",
+      "declared": "MIT OR Apache-2.0",
+      "selected": "MIT",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "manifestSha256": "6cced318f5050ffb7bcfc46c3c6a8862058e47c1406de32b5e0afb456af47374",
+      "packageSha256": "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
+    },
+    {
+      "name": "serde_core",
+      "version": "1.0.230",
+      "declared": "MIT OR Apache-2.0",
+      "selected": "MIT",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "manifestSha256": "2295925b93f0e0f0002e690b465b2037058c1fed4f5a9b48fd497320a479eae3",
+      "packageSha256": "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
+    },
+    {
+      "name": "serde_derive",
+      "version": "1.0.230",
+      "declared": "MIT OR Apache-2.0",
+      "selected": "MIT",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "manifestSha256": "50f46566775ac2175e85b6ea6fd96495e15cb2c6a059f340542e4bad89d0fd9d",
+      "packageSha256": "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
+    },
+    {
+      "name": "serde_json",
+      "version": "1.0.157",
+      "declared": "MIT OR Apache-2.0",
+      "selected": "MIT",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "manifestSha256": "7184a2212b18309f1ee65f22520091b213f2a652d475121295a094079d475285",
+      "packageSha256": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+    },
+    {
+      "name": "syn",
+      "version": "3.0.4",
+      "declared": "MIT OR Apache-2.0",
+      "selected": "MIT",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "manifestSha256": "48b1af2d1a98c3c3a6628dc526a65d159a4c695374df5dad610ae7acbf5c2280",
+      "packageSha256": "e6275cddf4610d1775e6d1fe9469b2e77d0f39fd98fb7450901b821e0c53649f"
+    },
+    {
+      "name": "thiserror",
+      "version": "2.0.27",
+      "declared": "MIT OR Apache-2.0",
+      "selected": "MIT",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "manifestSha256": "0e2887c0a2199667adf01960ffcc739e258f57d2069bb09e9a765baf14b804db",
+      "packageSha256": "ea02127266918ef4da7ab8c4599b7fbd21e7bc6627fc2454b9834b3a17cfb7c6"
+    },
+    {
+      "name": "thiserror-impl",
+      "version": "2.0.27",
+      "declared": "MIT OR Apache-2.0",
+      "selected": "MIT",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT"
+      ],
+      "manifestSha256": "050181bd816386792a70c9c3e38e5677e673550db045c8c8290a2b82fc8f0718",
+      "packageSha256": "8affb847cf9e2042115052c2c7103652ebffd3a83225849e2434b0266e7a0e1f"
+    },
+    {
+      "name": "unicode-ident",
+      "version": "1.0.24",
+      "declared": "(MIT OR Apache-2.0) AND Unicode-3.0",
+      "selected": "MIT AND Unicode-3.0",
+      "licenseFiles": [
+        "LICENSE-APACHE",
+        "LICENSE-MIT",
+        "LICENSE-UNICODE"
+      ],
+      "manifestSha256": "90bb9be712fc0d625c8fd206d16edca353f35e82bf56155a8e0dec43907ff944",
+      "packageSha256": "e6e4313cd5fcd3dad5cafa179702e2b244f760991f45397d14d4ebf38247da75"
+    },
+    {
+      "name": "zmij",
+      "version": "1.0.23",
+      "declared": "MIT",
+      "selected": "MIT",
+      "licenseFiles": [
+        "LICENSE-MIT"
+      ],
+      "manifestSha256": "eb334fd166f2ca927331a2019637bcd22d379d5f3a3d9086667b771af7b682f8",
+      "packageSha256": "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
+    }
+  ]
+}

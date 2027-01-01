@@ -1,0 +1,13 @@
+[package]
+license-file.workspace = true
+name = "ioc-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = ".ioc text model: strict/fast Properties parsing, escaping, UTF-16 key order"
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+indexmap = { workspace = true }
+thiserror = { workspace = true }

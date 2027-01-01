@@ -1,0 +1,13 @@
+[package]
+license-file.workspace = true
+name = "ioc-env"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Environment probe, manifest and version gate (zero JVM, zero writes)"
+
+[dependencies]
+ioc-core = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }

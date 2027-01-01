@@ -1,0 +1,18 @@
+[package]
+license-file.workspace = true
+name = "ioc-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "The single `iocrs` binary: stdio MCP serve + D8 CLI compatibility shim"
+
+[[bin]]
+name = "ioc"
+path = "src/main.rs"
+
+[dependencies]
+ioc-service = { workspace = true }
+ioc-mcp = { workspace = true }
+ioc-core = { workspace = true }
+serde_json = { workspace = true }
+ioc-text = { path = "../.." }

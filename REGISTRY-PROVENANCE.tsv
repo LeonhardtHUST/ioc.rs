@@ -1,0 +1,19 @@
+crate	version	registry_sha256	upstream_declared_license	shipped_members_matching_upstream	retained_notice_or_license_paths_in_crate	registry_member_omissions_in_vendor	upstream_archive
+equivalent	1.0.2	877a4ace8713b0bcf2a4e7eec82529c029f1d0619886d18145fea96c3ffe5c0f	Apache-2.0 OR MIT	9	LICENSE-APACHE;LICENSE-MIT	.gitignore	https://static.crates.io/crates/equivalent/equivalent-1.0.2.crate
+foldhash	0.2.0	77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb	Zlib	11	LICENSE	.gitignore	https://static.crates.io/crates/foldhash/foldhash-0.2.0.crate
+hashbrown	0.17.1	ed5909b6e89a2db4456e54cd5f673791d7eca6732202bbf2a9cc504fe2f9b84a	MIT OR Apache-2.0	49	LICENSE-APACHE;LICENSE-MIT	.gitignore	https://static.crates.io/crates/hashbrown/hashbrown-0.17.1.crate
+indexmap	2.15.0	79f7d9f3c5adb32b20c91a75e49ba642d67cf8a0c3df7432e685f2bfefa14b78	Apache-2.0 OR MIT	42	LICENSE-APACHE;LICENSE-MIT	.gitignore	https://static.crates.io/crates/indexmap/indexmap-2.15.0.crate
+itoa	1.0.18	8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682	MIT OR Apache-2.0	13	LICENSE-APACHE;LICENSE-MIT	.gitignore	https://static.crates.io/crates/itoa/itoa-1.0.18.crate
+memchr	2.8.3	cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98	Unlicense OR MIT	58	COPYING;LICENSE-MIT;UNLICENSE	.gitignore	https://static.crates.io/crates/memchr/memchr-2.8.3.crate
+proc-macro2	1.0.107	985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9	MIT OR Apache-2.0	32	LICENSE-APACHE;LICENSE-MIT	.gitignore	https://static.crates.io/crates/proc-macro2/proc-macro2-1.0.107.crate
+quote	1.0.47	1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001	MIT OR Apache-2.0	34	LICENSE-APACHE;LICENSE-MIT	.gitignore	https://static.crates.io/crates/quote/quote-1.0.47.crate
+roxmltree	0.21.3	4a9cd7b33b8883867a277a43930e18c9ba8a6e0c4950fddc95e4bab50609787a	MIT OR Apache-2.0	215	LICENSE-APACHE;LICENSE-MIT	.gitignore;tests/files/.gitattributes	https://static.crates.io/crates/roxmltree/roxmltree-0.21.3.crate
+serde	1.0.230	8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9	MIT OR Apache-2.0	33	LICENSE-APACHE;LICENSE-MIT		https://static.crates.io/crates/serde/serde-1.0.230.crate
+serde_core	1.0.230	10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28	MIT OR Apache-2.0	27	LICENSE-APACHE;LICENSE-MIT		https://static.crates.io/crates/serde_core/serde_core-1.0.230.crate
+serde_derive	1.0.230	b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e	MIT OR Apache-2.0	36	LICENSE-APACHE;LICENSE-MIT		https://static.crates.io/crates/serde_derive/serde_derive-1.0.230.crate
+serde_json	1.0.157	debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc	MIT OR Apache-2.0	90	LICENSE-APACHE;LICENSE-MIT	.gitignore	https://static.crates.io/crates/serde_json/serde_json-1.0.157.crate
+syn	3.0.4	e6275cddf4610d1775e6d1fe9469b2e77d0f39fd98fb7450901b821e0c53649f	MIT OR Apache-2.0	104	LICENSE-APACHE;LICENSE-MIT		https://static.crates.io/crates/syn/syn-3.0.4.crate
+thiserror	2.0.27	ea02127266918ef4da7ab8c4599b7fbd21e7bc6627fc2454b9834b3a17cfb7c6	MIT OR Apache-2.0	106	LICENSE-APACHE;LICENSE-MIT	.gitignore	https://static.crates.io/crates/thiserror/thiserror-2.0.27.crate
+thiserror-impl	2.0.27	8affb847cf9e2042115052c2c7103652ebffd3a83225849e2434b0266e7a0e1f	MIT OR Apache-2.0	17	LICENSE-APACHE;LICENSE-MIT		https://static.crates.io/crates/thiserror-impl/thiserror-impl-2.0.27.crate
+unicode-ident	1.0.24	e6e4313cd5fcd3dad5cafa179702e2b244f760991f45397d14d4ebf38247da75	(MIT OR Apache-2.0) AND Unicode-3.0	23	LICENSE-APACHE;LICENSE-MIT;LICENSE-UNICODE	.gitattributes;.gitignore;tests/fst/.gitignore	https://static.crates.io/crates/unicode-ident/unicode-ident-1.0.24.crate
+zmij	1.0.23	29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b	MIT	16	LICENSE-MIT	.gitignore	https://static.crates.io/crates/zmij/zmij-1.0.23.crate

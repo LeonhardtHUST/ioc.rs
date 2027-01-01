@@ -1,0 +1,3 @@
+# Synthetic properties example; not a board configuration.
+Demo.Mode=idle
+Display.Text=hello\ world

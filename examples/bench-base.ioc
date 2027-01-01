@@ -1,0 +1,4 @@
+# Synthetic bench configuration; not an MCU database or a real project.
+Bench.Label=Sensor A
+Bench.Rate=100
+Bench.Retired=present

@@ -1,0 +1,21 @@
+[package]
+name = "memory-template-preview"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+publish = false
+license-file = "LICENSE.md"
+
+[features]
+default = []
+render = ["dep:freemarker", "dep:serde_json"]
+
+[dependencies]
+freemarker = { version = "=0.1.0-alpha.1", optional = true }
+serde_json = { version = "1", optional = true }
+
+[[example]]
+name = "preview"
+required-features = ["render"]
+
+[workspace]

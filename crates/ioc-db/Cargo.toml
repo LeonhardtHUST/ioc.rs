@@ -1,0 +1,15 @@
+[package]
+license-file.workspace = true
+name = "ioc-db"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "CubeMX db XML index: MCU / Modes / Configs / clock / compatibility"
+
+[dependencies]
+ioc-core = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+indexmap = { workspace = true }
+thiserror = { workspace = true }
+roxmltree = "=0.21.3"
