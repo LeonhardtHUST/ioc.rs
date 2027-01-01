@@ -8,7 +8,11 @@ def main():
     args=p.parse_args()
     repo=pathlib.Path(__file__).resolve().parents[1]
     with tempfile.TemporaryDirectory(prefix="properties-audit-") as d:
-        tmp=pathlib.Path(d)
+        # A Windows TEMP can use an 8.3 alias. Resolve only our own, already
+        # created scratch directory; do not widen the service's load grammar.
+        tmp=pathlib.Path(os.path.realpath(d, strict=True))
+        if os.name=="nt" and not (tmp.is_absolute() and len(tmp.drive)==2 and tmp.drive[1]==":"):
+            raise ValueError("verification needs a local drive-letter temporary directory")
         for sub in ["tmp","cargo-home","probe","home","cache"]: (tmp/sub).mkdir()
         base={k:v for k,v in os.environ.items() if not k.startswith(("IOCRS_", "IOCMCP_", "STM32CUBEMX_", "CUBEIDE_", "STM32CUBE_"))}
         # Keep the caller's installed Rust toolchain available while isolating Cargo

@@ -756,6 +756,14 @@ mod tests {
     }
 
     #[test]
+    fn load_grammar_accepts_long_drive_paths_not_short_aliases() {
+        let long = "config load \"C:/Fixtures/Test Account/board.ioc\"".to_owned();
+        let short = "config load \"C:/Fixtures/TESTAC~1/board.ioc\"".to_owned();
+        assert!(valid_load_request(&[long]));
+        assert!(!valid_load_request(&[short]));
+    }
+
+    #[test]
     fn run_once_counts_every_real_call() {
         let fake = FakeRunner::new();
         let dir = temp_dir("once");
